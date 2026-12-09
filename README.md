@@ -17,7 +17,28 @@ On the OVCamo test split of **3,770 images across 61 categories unseen during ta
 - **ViCo (Vision-Conditioned module)** aggregates global image context through attention pooling, then uses a learned gate to add an image-specific residual to the text embedding.
 - **ViCoBind (Vision-Conditioned Cross-modal Binding)** uses positional cues and bidirectional cross-attention to exchange information between visual and text features. The fused representation is passed to the SAM3 decoder for mask prediction.
 
-[View the architecture in Figure 2](https://arxiv.org/pdf/2609.15418#page=2) · [View qualitative results in Figure 3](https://arxiv.org/pdf/2609.15418#page=4)
+![ViCo-SAM3 architecture showing the SAM3 encoders, ViCo, ViCoBind, and the decoder](assets/fig2-architecture.png)
+
+*Figure 2 from the paper. ViCo adapts text features to the input image and ViCoBind aligns visual and textual features before decoding.*
+
+## Qualitative results
+
+![OVCamo examples comparing segmentation masks from OVCoser and ViCo-SAM3](assets/fig3-segmentation-results.png)
+
+*Figure 3 from the paper. Each column shows an input image, the ground-truth mask (GT), and the predictions from OVCoser and ViCo-SAM3.*
+
+<details>
+<summary>Text encoder comparisons and response heatmaps</summary>
+
+![Input images, ground-truth masks, and predictions for three text adaptation strategies](assets/fig1-text-adaptation.png)
+
+*Figure 1 from the paper. From left to right are the input, ground truth, frozen text encoder, fine-tuned text encoder, and ViCo-SAM3.*
+
+![Response heatmaps for a frozen text encoder, a fine-tuned text encoder, and ViCo-SAM3](assets/fig4-response-heatmaps.png)
+
+*Figure 4 from the paper. The last three columns show the response heatmaps for the same text adaptation strategies.*
+
+</details>
 
 ## OVCamo results
 
@@ -70,3 +91,4 @@ Dataset downloads and split instructions are available from the [OVCamo reposito
   url     = {https://arxiv.org/abs/2609.15418}
 }
 ```
+
